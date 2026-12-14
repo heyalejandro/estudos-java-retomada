@@ -1,4 +1,4 @@
-package aRetomada.Semana1;
+package aRetomada.Semana1.calculadora;
 
 import java.util.InputMismatchException;
 import java.util.Locale;
