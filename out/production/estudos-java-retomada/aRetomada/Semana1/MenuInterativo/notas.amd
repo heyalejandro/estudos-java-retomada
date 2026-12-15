@@ -1,0 +1,4 @@
+# Day 3 — Loops (for, while, do-while, foreach)
+
+- Travei em: loop infinito quando digita letra no Scanner (buffer sujo — resolve com scanner.next() no catch); inicializar `opcao` antes do do-while (senão não compila); esquecer case 3 e default no switch
+- Aprendi: do-while executa pelo menos uma vez (bom pra menu); switch sem case/default não faz nada silenciosamente; Scanner.next() limpa o buffer depois de InputMismatchException; catch (RuntimeException) ainda é genérico — Semana 4 aprofunda
