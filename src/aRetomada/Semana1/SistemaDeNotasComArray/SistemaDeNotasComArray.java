@@ -20,45 +20,59 @@ public class SistemaDeNotasComArray {
 
         for (int i = 0; i < quantidade; i++) {
             System.out.println("Digite a nota: " + (i + 1) );
-            notas[i] = scanner.nextDouble();
+            double nota = scanner.nextDouble();
+            if(nota < 0){
+                System.out.println("Não é possível ter uma nota menor que zero.");
+                scanner.close();
+                return;
+            }
+            notas[i] = nota;
         }
 
-       metodoNotas(notas);
+       imprimeNotas(notas);
         scanner.close();
     } catch (RuntimeException e) {
             System.out.println("Apenas números");
             scanner.next();
-        }}
-
-
-
-
-    private static void metodoNotas(double [] notasDoUsuario){
-        double maiorNota = notasDoUsuario[0];
-        double menorNota = notasDoUsuario[0];
-        double somarNota = 0;
-
-        for(double p: notasDoUsuario){
-            if(p > maiorNota){
-                maiorNota = p;
-            }
         }
 
-        for(double p: notasDoUsuario){
-            if(p < menorNota){
-                menorNota = p;
-            }
-        }
-
-        for(double a:notasDoUsuario){
-            somarNota += a;
-        }
-        double mediaTotal = somarNota/notasDoUsuario.length;
-
-        System.out.println("A sua maior nota foi : " + maiorNota);
-        System.out.println("A sua menor nota: " + menorNota);
-        System.out.println("A media total das notas é de: " + mediaTotal);
-       }
     }
+
+       //separando métodos independentes
+
+
+    private static double maiorNota(double [] maiorNota){
+        double notaMaior = maiorNota[0];
+     for(double p: maiorNota){
+         if(p > notaMaior){
+             notaMaior = p;
+         }
+     }
+        return notaMaior;
+    }
+
+    private static double menorNota(double [] menorNota){
+        double notaMenor = menorNota[0];
+        for(double p:menorNota){
+            if(p < notaMenor){
+                notaMenor = p;
+            }
+        }
+        return notaMenor;
+    }
+    private static double mediaDasNotas(double [] mediaNotas){
+        double somarNota = 0;
+        for(double p: mediaNotas){
+            somarNota += p;
+            }
+        somarNota = somarNota/mediaNotas.length;
+        return somarNota;
+        }
+        private static void imprimeNotas(double [] notas){
+            System.out.println("Sua maior nota: " + maiorNota(notas));
+            System.out.println("Sua menor nota: " + menorNota(notas));
+            System.out.println("Sua média simples: " + mediaDasNotas(notas));        }
+    }
+
 
 

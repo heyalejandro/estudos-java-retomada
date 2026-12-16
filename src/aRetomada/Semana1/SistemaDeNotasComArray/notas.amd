@@ -2,3 +2,8 @@
 
 - Travei em: inicializar `double[] notas = new double[quantidade]`; percorrer com foreach; validar `quantidade <= 0` antes de acessar `notas[0]`
 - Aprendi: array tem tamanho fixo; `notas.length` dá o tamanho; foreach é mais legível que for com índice quando não precisa do índice; `notas[0]` estoura ArrayIndexOutOfBoundsException se tamanho for 0 — por isso a validação antes; extraí um método (adiantei Day 5)g
+
+# Day 5 — Métodos, parâmetros, retornos, escopo
+
+- Travei em: validação de nota negativa dentro do método de cálculo (break só sai do for, não do programa); `return` no lugar certo pra interromper o fluxo; método de cálculo imprimindo em vez de retornar
+- Aprendi: `return` sai do método/main na hora — diferente de `break` que só sai do laço; método de cálculo deve retornar valor, quem imprime é outro; validação deve ficar na leitura dos dados, não dentro do cálculo; passar array como parâmetro é passagem por referência; código morto se apaga
